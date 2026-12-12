@@ -3,6 +3,12 @@
 <p align="center"><strong>Build with AI. Explore the source. Connect your tools.</strong></p>
 <p align="center"><a href="https://roseram.com/">Explore Roseram</a> · <a href="https://roseram.com/developers">Developer API</a> · <a href="https://roseram.com/plans">Plans</a> · <a href="mailto:support@roseram.com">Contact</a></p>
 
+## Agentic coding and code review
+
+[Roseram](https://roseram.com/) is a browser-based coding workspace for working with existing repositories. Start with a failing check, ask for a proposed fix, inspect the changes and verify the result before merging. Review coverage depends on the files and runtime available.
+
+[Run the pagination repair exercise](https://github.com/roseramintelligence/roseram-preview/blob/main/docs/code-repair-exercise.md) · [Audit a project](https://roseram.com/workspace-diagnostics) · [Compare coding tools](https://roseram.com/ai-tools) · [Check pricing and usage](https://roseram.com/plans)
+
 ## Open-source projects
 
 | Application | Explore source | Run hosted workspace |
