@@ -67,6 +67,21 @@ Use Settings → MCP Servers → add an external HTTP/Streamable HTTP connection
 
 Check the current registry in n8n's AI Agent tools panel; a Roseram listing is not confirmed. The [MCP Client Tool documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp) describes manual connections and selecting individual tools, but current parameter labels reference legacy SSE. Only use an n8n version that explicitly supports Streamable HTTP for this endpoint; no legacy SSE endpoint is advertised. Do not invent a server URL. [Registry documentation](https://docs.n8n.io/build/integrate-ai/mcp-servers.md).
 
+### HighLevel / GoHighLevel
+
+HighLevel documents third-party MCP tools for [Agent Studio](https://help.gohighlevel.com/support/solutions/articles/155000008353-custom-mcp-connectors-for-superagents-agent-studio), [workflow AI Agents](https://help.gohighlevel.com/support/solutions/articles/155000008197-connect-external-mcp-servers-to-ai-agents-in-workflows), [Conversation AI](https://help.gohighlevel.com/support/solutions/articles/155000009291-how-to-connect-and-use-mcp-servers-in-conversation-ai) and [speech-to-speech Voice AI](https://help.gohighlevel.com/support/solutions/articles/155000009250-mcp-integration-for-speech-to-speech-voice-ai-agents). Each surface has its own account, plan and feature requirements.
+
+- Agent Studio: Managed Agent → Apps → Add app → Add custom MCP.
+- Workflows: AI Agent action → Add Tools → MCP → Add Connection; HTTP Streamable, Authentication None, Test Connection.
+- Conversation AI: the documented Labs MCP feature and inbound Prompt Based Bot auto-pilot are required. AI Agents → Conversation AI → Agent List → MCP Servers → Connect MCP Server → Add custom MCP.
+- Voice AI: speech-to-speech builder → AI Agents → Voice AI → Build → MCP Servers → Add MCP.
+
+Use the name `Roseram Public` and URL `https://roseram.com/mcp`, leaving credentials blank. Select only `roseram_product_info`, `roseram_search`, `roseram_training`. Configure a use restriction: only public product information, plans, docs and training; never send customer contacts, transcripts, account records or secrets. Test with synthetic public prompts before customer use. HighLevel's own plan, workflow and voice costs may apply. Manual documentation compatibility is not native end-to-end testing or marketplace approval.
+
+### Dify
+
+Dify documents native remote MCP import under Integrations → Tools → MCP. Use name `Roseram`, server identifier `roseram_public`, URL `https://roseram.com/mcp`, and no custom credentials or headers. Import and select the three public read-only tools for your workflow, chatflow or agent; keep approval and visibility controls. Do not use the disabled generation tool or send private customer data. See [Dify's tools integration documentation](https://docs.dify.ai/en/cloud/use-dify/workspace/tools). A custom MCP import is not a published Dify Marketplace plugin.
+
 ## Developer SDK integration
 
 Use the [MCP standard](https://modelcontextprotocol.io/) and the public URL. Do not use a chat or an agent's broad secret store to forward account credentials. Register the public tools only while developer inference is disabled. The host's model costs are separate.
