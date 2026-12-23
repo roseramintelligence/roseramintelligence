@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "roseram-public",
+  "version": "1.0.0",
+  "description": "Explore Roseram public plans, documentation, search and coding training without Roseram credentials. Metered generation is not enabled.",
+  "author": {
+    "name": "Roseram"
+  },
+  "homepage": "https://roseram.com/docs/mcp",
+  "repository": "https://github.com/roseramintelligence/roseramintelligence",
+  "keywords": [
+    "coding",
+    "developer tools",
+    "training",
+    "MCP"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Roseram",
+        "shortDescription": "AI coding tools and training",
+        "longDescription": "Explore Roseram public product and pricing guidance, public site content and coding-training lessons. No personal Roseram account needed for these public tools. The developer API is currently disabled; this private test connector does not authenticate a paid account or invoke metered model generation. Roseram is independent of the host.",
+        "developerName": "Roseram",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Show me Roseram’s current plans and API availability.",
+          "Find Roseram training lessons about building an app.",
+          "How do I connect Roseram to a coding client?"
+        ],
+        "websiteURL": "https://roseram.com/docs/mcp",
+        "privacyPolicyURL": "https://roseram.com/privacy",
+        "termsOfServiceURL": "https://roseram.com/terms"
+      }
+    }
+  }
+}
