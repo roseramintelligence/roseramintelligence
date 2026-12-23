@@ -4,6 +4,12 @@ This guide extends the [main connection and onboarding guide](README.md). Rosera
 
 These are documented manual integration surfaces, not official store listings or comprehensive native client test results. Host administrators and subscriptions may restrict custom connectors. Keep approvals enabled, do not grant a client another service's credential, and allowlist the three public tools if the client supports tool selection. The separately metered `roseram_generate` tool is not available while the developer API is disabled. A tool connector does not replace the host's model.
 
+## Native coding assistant previews
+
+### Google Antigravity
+
+The [native Roseram Public Guide preview](../plugins/roseram-antigravity) contains a public MCP allowlist, skill and logo. After obtaining a local copy of this public repository, run the official Antigravity CLI `agy plugin validate --strict /path/to/plugins/roseram-antigravity` and `agy plugin install /path/to/plugins/roseram-antigravity`. Verify `agy plugin list --json`. Strict validation, installation and enabled status passed on CLI 1.6.3 from a fresh public GitHub clone. Marketplace review and in-app inference/tool execution remain unverified. See [official Antigravity plugin docs](https://antigravity.google/docs/build-plugins/).
+
 ## Desktop and self-hosted chat
 
 ### LM Studio
@@ -81,6 +87,10 @@ Use the name `Roseram Public` and URL `https://roseram.com/mcp`, leaving credent
 ### Dify
 
 Dify documents native remote MCP import under Integrations → Tools → MCP. Use name `Roseram`, server identifier `roseram_public`, URL `https://roseram.com/mcp`, and no custom credentials or headers. Import and select the three public read-only tools for your workflow, chatflow or agent; keep approval and visibility controls. Do not use the disabled generation tool or send private customer data. See [Dify's tools integration documentation](https://docs.dify.ai/en/cloud/use-dify/workspace/tools). A custom MCP import is not a published Dify Marketplace plugin.
+
+### Make
+
+Make documents an open-beta [MCP Client](https://apps.make.com/c5ZhYquO55e90hoCJ0rzt). Create a connection → New MCP Server, use `https://roseram.com/mcp`, and leave the optional API key blank. Choose only the three public tools in Call a tool. Use synthetic public data for any first test, and keep host approval controls. Make's own operations and AI mode can incur costs. This manual setup is not a verified published Make app.
 
 ## Developer SDK integration
 
