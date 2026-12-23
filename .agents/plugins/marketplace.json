@@ -1,0 +1,20 @@
+{
+  "name": "roseram-connectors",
+  "interface": {
+    "displayName": "Roseram Connectors"
+  },
+  "plugins": [
+    {
+      "name": "roseram-public",
+      "source": {
+        "source": "local",
+        "path": "./plugins/roseram-public"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
