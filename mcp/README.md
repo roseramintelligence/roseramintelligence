@@ -57,6 +57,17 @@ In the xAI Responses API, use the public tools only unless you deliberately conf
 {"type":"mcp","server_url":"https://roseram.com/mcp","server_label":"roseram","allowed_tools":["roseram_product_info","roseram_search","roseram_training"]}
 ```
 
+### Gemini CLI
+
+Use the documented remote HTTP configuration to include only the three public tools:
+
+```sh
+gemini mcp add --transport http --include-tools roseram_product_info,roseram_search,roseram_training roseram https://roseram.com/mcp
+gemini mcp list
+```
+
+See the [Gemini CLI MCP documentation](https://geminicli.com/docs/tools/mcp-server/). This is a manual connector setup, not a gallery listing or a change to Gemini's underlying model.
+
 ### Cursor, Continue, Cline and other compatible MCP clients
 
 Add `https://roseram.com/mcp` using the client's remote HTTP MCP configuration. Use the client's secure credential inputs for a personal key; don't paste keys into shared configuration or version control.
