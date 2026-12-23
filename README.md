@@ -25,6 +25,10 @@ The public applications provide local project workspaces, API clients, and deskt
 
 Explore [1,289 source-led product reviews and buyer guides](https://github.com/roseramintelligence/roseram-product-reviews), with an alphabetical index and links to the corresponding Roseram reviews.
 
+## Connect Roseram to your AI tools
+
+Roseram's remote MCP server is [registered and active](https://registry.modelcontextprotocol.io/v0.1/servers?search=roseram). Connect `https://roseram.com/mcp` in compatible tools for public search, training, plans, and metered coding assistance using your own eligible Roseram developer API account. [Installation instructions and API compatibility](mcp/README.md) · [Official documentation](https://roseram.com/docs/mcp).
+
 ## Developer experience
 
 - Work with the Roseram developer API through supported clients.
