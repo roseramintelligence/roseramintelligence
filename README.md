@@ -27,12 +27,16 @@ Explore [1,289 source-led product reviews and buyer guides](https://github.com/r
 
 ## Connect Roseram to your AI tools
 
-Roseram's remote MCP server is [registered and active](https://registry.modelcontextprotocol.io/v0.1/servers?search=roseram). Connect `https://roseram.com/mcp` in compatible tools for public search, training, plans, and metered coding assistance using your own eligible Roseram developer API account. [Installation instructions and API compatibility](mcp/README.md) · [Official documentation](https://roseram.com/docs/mcp).
+Roseram's remote MCP server is [registered and active](https://registry.modelcontextprotocol.io/v0.1/servers?search=roseram). Connect `https://roseram.com/mcp` in compatible tools for public search, training and plan information. These three tools require no Roseram account or API key. Developer API generation and paid model routing are currently disabled; an MCP tool connector does not replace an assistant's model. [Installation instructions](mcp/README.md) · [Additional chat and workflow clients](mcp/clients.md) · [Official documentation](https://roseram.com/docs/mcp).
+
+- [Repository-hosted Claude Code and Codex plugin preview](plugins/roseram-public): native Claude Code installation and server connectivity verified; Codex marketplace import verified. Official marketplace review is separate.
+- [Gemini CLI extension manifest](gemini-extension.json): published connection configuration with public-tool allowlist. Gallery indexing and native installation are not yet confirmed; use normal client trust controls.
+- HighLevel and Dify: documented manual MCP setup available in the [additional client guide](mcp/clients.md); host subscriptions and feature access may apply. This is not official marketplace approval.
 
 ## Developer experience
 
-- Work with the Roseram developer API through supported clients.
-- Connect your own eligible account and manage API credits.
+- Read the [developer API availability and usage terms](https://roseram.com/developers) before selecting a paid account; direct model inference is currently disabled.
+- Connect the public tools without sharing secrets or private customer data.
 - Review code proposals before applying changes to your local project.
 - Explore the hosted workspace or run the public client locally.
 
