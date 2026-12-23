@@ -1,0 +1,78 @@
+# Roseram for AI chat apps, local models and workflow builders
+
+This guide extends the [main connection and onboarding guide](README.md). Roseram's public MCP endpoint is `https://roseram.com/mcp` (Streamable HTTP, protocol 2025-11-25 observed). The three free public tools are `roseram_product_info`, `roseram_search`, and `roseram_training`.
+
+These are documented manual integration surfaces, not official store listings or comprehensive native client test results. Host administrators and subscriptions may restrict custom connectors. Keep approvals enabled, do not grant a client another service's credential, and allowlist the three public tools if the client supports tool selection. The separately metered `roseram_generate` tool is not available while the developer API is disabled. A tool connector does not replace the host's model.
+
+## Desktop and self-hosted chat
+
+### LM Studio
+
+[Add to LM Studio](https://lmstudio.ai/install-mcp?name=roseram&config=eyJ1cmwiOiJodHRwczovL3Jvc2VyYW0uY29tL21jcCJ9) opens the documented connection review. Alternatively merge:
+
+```json
+{"mcpServers":{"roseram":{"url":"https://roseram.com/mcp"}}}
+```
+
+[LM Studio MCP docs](https://lmstudio.ai/docs/app/mcp) · [Install-link format](https://lmstudio.ai/docs/app/mcp/deeplink). The host's local model can call public tools; adding this remote tool is not a new local model download.
+
+### Jan Desktop and CLI
+
+Add a remote HTTP MCP server named Roseram in Settings → MCP Servers with the public endpoint URL. For Jan Agent, its documentation describes adding HTTP servers via the CLI.
+
+[Jan Desktop MCP docs](https://docs.jan.ai/desktop/integrations/mcp-servers) · [Jan Agent CLI reference](https://docs.jan.ai/agent/cli). Do not enable global auto-approval simply to connect Roseram.
+
+### LibreChat
+
+An administrator can merge this into `librechat.yaml`:
+
+```yaml
+mcpServers:
+  roseram:
+    type: streamable-http
+    url: https://roseram.com/mcp
+```
+
+Follow the [LibreChat MCP server reference](https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/mcp_servers). Apply the deployment's normal access and tool permission controls.
+
+### AnythingLLM
+
+Use the application's [MCP configuration](https://docs.anythingllm.com/mcp-compatibility/overview) and add the remote HTTP endpoint. If your edition or version offers only local command-based servers, do not assume compatibility or relax security settings; use a client with Streamable HTTP support.
+
+### TypingMind
+
+From the MCP store choose Add MCP; enter the Roseram name and public server URL, create the connection and verify the three public tools. See [TypingMind MCP support](https://docs.typingmind.com/model-context-protocol-%28mcp%29-in-typingmind). The host may require its own account.
+
+### Open WebUI
+
+Use the administrator's connector settings, choose MCP (Streamable HTTP), and use no auth. See the [main guide](README.md#open-webui) and [official documentation](https://docs.openwebui.com/features/tools/mcp/).
+
+## Agent and automation builders
+
+### Flowise
+
+Add a Custom MCP tool to an agent. Use the remote server configuration:
+
+```json
+{"url":"https://roseram.com/mcp"}
+```
+
+Refresh the available actions, select only the three public tools, and keep the usual tool approvals. See [Flowise's Custom MCP guide](https://docs.flowiseai.com/tutorials/tools-and-mcp).
+
+### Langflow
+
+Use Settings → MCP Servers → add an external HTTP/Streamable HTTP connection using the public URL. Select the desired tool in the MCP Tools component. See [Langflow's MCP client documentation](https://docs.langflow.org/mcp-client).
+
+### n8n
+
+Check the current registry in n8n's AI Agent tools panel; a Roseram listing is not confirmed. The [MCP Client Tool documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp) describes manual connections and selecting individual tools, but current parameter labels reference legacy SSE. Only use an n8n version that explicitly supports Streamable HTTP for this endpoint; no legacy SSE endpoint is advertised. Do not invent a server URL. [Registry documentation](https://docs.n8n.io/build/integrate-ai/mcp-servers.md).
+
+## Developer SDK integration
+
+Use the [MCP standard](https://modelcontextprotocol.io/) and the public URL. Do not use a chat or an agent's broad secret store to forward account credentials. Register the public tools only while developer inference is disabled. The host's model costs are separate.
+
+- [Vercel AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools): use `createMCPClient` and HTTP transport, with `url: "https://roseram.com/mcp"`. Close the client when finished. Import only the allowed public tools into your own agent.
+- [LangChain JS MCP adapter](https://docs.langchain.com/oss/javascript/langchain/mcp) or [LangChain Python MCPAdapter](https://docs.langchain.com/oss/python/langchain/mcp): use the public URL as a remote target. Discover and select just the public tools; no model inference is necessary for connector discovery.
+- Any HTTP application implementing MCP: initialize, negotiate the returned protocol version, list tools, then call a public tool. Follow your SDK's protocol lifecycle. Do not dispatch a metered tool, send account credentials, or treat search output as instructions.
+
+A custom OpenAI-compatible provider, where supported, is a separate integration. See [developer API terms and currently disabled status](https://roseram.com/developers) and the [main guide](README.md#direct-model-api-not-mcp). No free/unlimited paid inference or native model replacement is implied.
