@@ -1,0 +1,9 @@
+{
+  "name": "roseram-public",
+  "version": "1.0.0",
+  "description": "Access Roseram public product information, site search and training. No paid generation.",
+  "author": {
+    "name": "Roseram"
+  },
+  "homepage": "https://roseram.com/docs/mcp"
+}
