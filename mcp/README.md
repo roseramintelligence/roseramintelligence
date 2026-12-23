@@ -8,6 +8,8 @@ Roseram is an independent AI-powered coding workspace. Connect public Roseram in
 
 **Availability note (verified December 24, 2026):** the public information, search and training tools are available. The live product information tool currently reports that the developer API is disabled. Metered generation and direct model requests require the operator to enable the developer API as well as individual account eligibility. No paid endpoint has been live-tested in this check.
 
+For additional local-model chats, workflow builders and SDKs, see the [extended MCP client integration guide](clients.md): LM Studio, Jan, AnythingLLM, LibreChat, TypingMind, Flowise, Langflow, n8n (conditional transport support), Vercel AI SDK and LangChain.
+
 ## Repository-hosted plugin preview
 
 A configuration-only Roseram public connector plugin is available directly from the Roseram GitHub repository. It has no local executable, hooks or credentials. This is not an official public app-store approval.
