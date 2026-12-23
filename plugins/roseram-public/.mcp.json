@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roseram": {
+      "type": "http",
+      "url": "https://roseram.com/mcp"
+    }
+  }
+}
