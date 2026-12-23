@@ -68,9 +68,56 @@ gemini mcp list
 
 See the [Gemini CLI MCP documentation](https://geminicli.com/docs/tools/mcp-server/). This is a manual connector setup, not a gallery listing or a change to Gemini's underlying model.
 
+### Kiro (IDE, CLI, web and mobile)
+
+[Add Roseram to Kiro](https://kiro.dev/launch/mcp/add?name=Roseram&config=%7B%22url%22%3A%22https%3A%2F%2Froseram.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) opens the client with the public endpoint prefilled, without auto-approving any tools. Review the configuration before saving. Alternatively, merge the remote server into the appropriate Kiro MCP settings:
+
+```json
+{"mcpServers":{"roseram":{"url":"https://roseram.com/mcp","disabled":false,"autoApprove":[]}}}
+```
+
+See [Kiro's official install and sharing documentation](https://kiro.dev/docs/mcp/share/). The install link is distinct from approval in Kiro's reviewed registry.
+
+### Perplexity (Computer, web, desktop)
+
+In the supported [custom remote connector surface](https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity), name the connector Roseram, enter `https://roseram.com/mcp`, select Streamable HTTP and no authentication for public tools. Keep the host's tool approvals enabled. Subscription and organization restrictions of the host may apply.
+
+### Zed
+
+Open Zed's AI settings and add a remote MCP server. Merge this into the [documented context server settings](https://zed.dev/docs/reference/all-settings) if configuring manually:
+
+```json
+{"context_servers":{"roseram":{"url":"https://roseram.com/mcp"}}}
+```
+
+If your client requires OAuth even for this public endpoint, use another compatible client while the account-authenticated connector is being prepared.
+
+### JetBrains AI Assistant / Junie / IDE Codex
+
+Use Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a remote Streamable HTTP server. [JetBrains documentation](https://www.jetbrains.com/help/ai-assistant/mcp.html) explains the setup and the IDE's scope settings.
+
+### Open WebUI
+
+An administrator can use Settings → Integrations → Tools → Connectors → MCP, set the connection ID to `roseram`, use `https://roseram.com/mcp` and select None for authentication. Verify the connection before saving, then enable it in the chat. [Open WebUI documentation](https://docs.openwebui.com/features/tools/mcp/) explains this setup. Do not use a single personal bearer key shared among an entire Open WebUI deployment.
+
+### Devin Desktop (formerly Windsurf) and compatible local coding agents
+
+Use your installed client's MCP settings to add the remote HTTPS endpoint. [Devin Local's customization guide](https://docs.devin.ai/desktop/devin-local/customizations) links to its client-specific MCP setup. No marketplace approval or live client-specific test is represented by these manual instructions.
+
 ### Cursor, Continue, Cline and other compatible MCP clients
 
 Add `https://roseram.com/mcp` using the client's remote HTTP MCP configuration. Use the client's secure credential inputs for a personal key; don't paste keys into shared configuration or version control.
+
+## Transparent onboarding and cost
+
+1. **Explore without registering or paying.** Connect the public MCP endpoint and run `roseram_product_info` for plans and current developer API status. The public search and lesson catalog are also usable without Roseram credentials. The host application may have its own subscription or usage charges.
+2. **Sign in or register on Roseram itself.** Start at [Roseram](https://roseram.com/) using the site's account controls; don't enter passwords or payment details in an AI prompt or an unofficial connector.
+3. **Check eligibility before upgrading.** [Developer settings](https://roseram.com/developers) currently say **Preview only — inference disabled**. Do not upgrade just to use a currently unavailable endpoint. When enabled, developer API access requires an active Pro Super subscription and enough prepaid credits. See [current plans](https://roseram.com/plans).
+4. **Keep account credentials private.** When access is enabled, generate your own personal developer key in the signed-in developer settings; the page warns that a newly created key replaces the old key. Save it in a supported client's secure credential store, not a chat, repository, shared workspace, URL or public config. Never send a key to a third-party directory.
+5. **Review charges and disconnect.** Check the usage and billing section in developer settings for actual metered usage and funding source. An MCP host subscription is separate from Roseram credits. Remove the connector from the host when no longer needed. If a developer key is compromised, rotate it from Roseram and update all authorized clients because rotation replaces the previous key.
+6. **Read the policies.** Review Roseram's [privacy policy](https://roseram.com/privacy), [terms](https://roseram.com/terms), and contact support@roseram.com for account or billing questions. The public connector returns reference information; only submit code or other data that you are allowed to share.
+
+Current production verification covers the public tool protocol, not account creation, payments or paid model execution. A universal login-free model provider or guaranteed cost saving is not claimed.
 
 ## What the tools do
 
