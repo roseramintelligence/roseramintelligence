@@ -1,0 +1,15 @@
+{
+  "name": "roseram-public",
+  "version": "1.0.0",
+  "description": "Search Roseram public product information, documentation, plans and training.",
+  "mcpServers": {
+    "roseram": {
+      "httpUrl": "https://roseram.com/mcp",
+      "includeTools": [
+        "roseram_product_info",
+        "roseram_search",
+        "roseram_training"
+      ]
+    }
+  }
+}
