@@ -1,0 +1,10 @@
+{
+  "name": "roseram-public",
+  "version": "1.0.0",
+  "description": "Look up public Roseram product plans, documentation, and training in Grok Build, Grok Bot, and Cursor.",
+  "author": {"name": "Roseram Intelligence", "email": "support@roseram.com"},
+  "homepage": "https://roseram.com/docs/mcp",
+  "keywords": ["documentation", "search", "training", "mcp", "roseram"],
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
+}
