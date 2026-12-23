@@ -10,6 +10,38 @@ These are documented manual integration surfaces, not official store listings or
 
 The [native Roseram Public Guide preview](../plugins/roseram-antigravity) contains a public MCP allowlist, skill and logo. After obtaining a local copy of this public repository, run the official Antigravity CLI `agy plugin validate --strict /path/to/plugins/roseram-antigravity` and `agy plugin install /path/to/plugins/roseram-antigravity`. Verify `agy plugin list --json`. Strict validation, installation and enabled status passed on CLI 1.6.3 from a fresh public GitHub clone. Marketplace review and in-app inference/tool execution remain unverified. See [official Antigravity plugin docs](https://antigravity.google/docs/build-plugins/).
 
+### Grok Build and Cursor
+
+[Native Roseram Public preview](../plugins/roseram-grok-cursor) contains the official-format `.cursor-plugin/plugin.json`, `mcp.json` and user-invocable skill. The official Grok CLI validated the manifest from a fresh public clone. Full installation was not completed at its normal trust prompt; do not bypass it. The skill is not an enforcement boundary: allow only the three public tools through host controls. Public source preview does not mean Marketplace approval. See [Grok Build plugin documentation](https://docs.grok.com/build/agents-window/reference/plugins).
+
+### OpenCode
+
+Run `opencode mcp add roseram --url https://roseram.com/mcp`, then `opencode mcp list`. CLI 1.19.6 connected natively in an isolated home without provider credentials or inference. The current docs describe a newer config mapping; use the native command and inspect the resulting configuration for your installed version. See [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers/). Do not select the disabled generation tool.
+
+### Goose
+
+Extensions → Add custom extension → Remote Extension (Streamable HTTP), name Roseram, URI `https://roseram.com/mcp`, no key. The following native config can be merged into your existing Goose config (do not overwrite unrelated extensions):
+
+```yaml
+extensions:
+  roseram:
+    type: streamable_http
+    name: roseram
+    display_name: Roseram
+    enabled: true
+    uri: "https://roseram.com/mcp"
+    timeout: 15
+    headers: {}
+    env_keys: []
+    envs: {}
+    available_tools:
+      - roseram_product_info
+      - roseram_search
+      - roseram_training
+```
+
+Goose CLI 1.64.0 loaded this configuration successfully; a live model session was not invoked. See [Goose extensions](https://goose-docs.ai/docs/getting-started/using-extensions/) and [config documentation](https://goose-docs.ai/docs/guides/config-files/). Its maintainers [are retiring the separate extension directory](https://github.com/aaif-goose/goose/discussions/10830) in favor of the official MCP Registry where Roseram is already registered. Do not submit duplicate directory requests; future indexing is not confirmed.
+
 ## Desktop and self-hosted chat
 
 ### LM Studio
@@ -71,7 +103,7 @@ Use Settings → MCP Servers → add an external HTTP/Streamable HTTP connection
 
 ### n8n
 
-Check the current registry in n8n's AI Agent tools panel; a Roseram listing is not confirmed. The [MCP Client Tool documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp) describes manual connections and selecting individual tools, but current parameter labels reference legacy SSE. Only use an n8n version that explicitly supports Streamable HTTP for this endpoint; no legacy SSE endpoint is advertised. Do not invent a server URL. [Registry documentation](https://docs.n8n.io/build/integrate-ai/mcp-servers.md).
+The [current MCP Client Tool source](https://github.com/n8n-io/n8n/blob/master/packages/%40n8n/nodes-langchain/nodes/mcp/McpClientTool/McpClientTool.node.ts) supports selectable transport in version 1.1 and HTTP Streamable by default in 1.2 and later. Legacy version 1 was SSE-only; the older parameter label in [documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp) reflects that prior transport. Use version 1.2 or later; configure `https://roseram.com/mcp`, Authentication None, selected tools only: the three public names above. A verified listing in the [n8n MCP registry](https://docs.n8n.io/build/integrate-ai/mcp-servers.md) is not confirmed. The official community-node linter prohibits packages that merely wrap a remote MCP server; use this native client rather than installing a duplicate community-node package. The [technology partner intake](https://n8n.io/partners/tech/) is a separate review route.
 
 ### HighLevel / GoHighLevel
 
