@@ -1,0 +1,14 @@
+{
+  "name": "roseram-connectors",
+  "description": "Roseram public connector preview",
+  "owner": {
+    "name": "Roseram"
+  },
+  "plugins": [
+    {
+      "name": "roseram-public",
+      "source": "./plugins/roseram-public",
+      "description": "Roseram public information, search and training."
+    }
+  ]
+}
