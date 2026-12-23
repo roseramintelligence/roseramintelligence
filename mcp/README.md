@@ -6,6 +6,8 @@ Roseram is an independent AI-powered coding workspace. Connect public Roseram in
 - **MCP endpoint:** `https://roseram.com/mcp` (Streamable HTTP)
 - [Connection instructions](https://roseram.com/docs/mcp) · [Developer API](https://roseram.com/developers) · [Plans and usage](https://roseram.com/plans)
 
+**Availability note (verified December 24, 2026):** the public information, search and training tools are available. The live product information tool currently reports that the developer API is disabled. Metered generation and direct model requests require the operator to enable the developer API as well as individual account eligibility. No paid endpoint has been live-tested in this check.
+
 ## Add the public MCP server
 
 Public tools do not require a key. A host supporting custom remote Streamable HTTP MCP servers can add the endpoint manually.
@@ -82,7 +84,18 @@ Model ID: roseram
 Authentication: your own Roseram developer API key
 ```
 
-The public model ID is `roseram`; this API does not imply arbitrary upstream model selection, native Anthropic Messages, full native Codex provider compatibility, or replacement of a host's own underlying model. Follow the client-specific instructions and test a small, authorized request before relying on an integration. Review current [API requirements](https://roseram.com/developers) and [rates](https://roseram.com/plans).
+The public model ID is `roseram`; the current production code configures that alias to Gemini 3.8 Flash. This API does not imply arbitrary upstream model selection, native Anthropic Messages, full native Codex provider compatibility, or replacement of a host's own underlying model. Follow the client-specific instructions and test a small, authorized request before relying on an integration. Review current [API requirements](https://roseram.com/developers) and [rates](https://roseram.com/plans).
+
+### Other custom-model clients
+
+The following are documented setup surfaces, **not yet validated with a live metered Roseram request**. Configure them only after confirming the API is enabled and your developer account is eligible. Use the client’s secure credential storage.
+
+- [VS Code: Manage Language Models](https://code.visualstudio.com/docs/agent-customization/model-providers): choose **Custom Endpoint**, API type `chat-completions`, full endpoint `https://roseram.com/api/v1/chat/completions`, model `roseram`. Configure a maximum of 4,096 output tokens, text only; enable tool-calling only after testing the client’s request shape.
+- [Cline: OpenAI-compatible provider settings](https://docs.cline.bot/provider-config/openai-compatible): set the base URL to `https://roseram.com/api/v1` and model ID to `roseram`.
+- [Continue: OpenAI-compatible API configuration](https://docs.continue.dev/customize/model-providers/top-level/openai): use `provider: openai`, `model: roseram`, `apiBase: https://roseram.com/api/v1`; use its secure key and Chat Completions configuration. Do not assume embeddings or autocomplete support.
+- [OpenCode: custom providers](https://opencode.ai/docs/providers): configure its documented OpenAI-compatible runtime and the same base URL and model ID. Do not select remote catalog models not documented by Roseram.
+
+The direct API is separate from the MCP connector. Current eligibility and metered rates are described in the [developer API page](https://roseram.com/developers) and [plans](https://roseram.com/plans).
 
 ## Verification
 
