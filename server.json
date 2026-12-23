@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.roseramintelligence/roseram",
+  "title": "Roseram",
+  "description": "Public Roseram search, training, plans, and metered AI coding assistance via API key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://roseram.com/docs/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://roseram.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for public tools. For metered generation, enter Bearer followed by your own Roseram developer API key.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
