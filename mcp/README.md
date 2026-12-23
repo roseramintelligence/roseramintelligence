@@ -135,6 +135,14 @@ An administrator can use Settings → Integrations → Tools → Connectors → 
 
 Use your installed client's MCP settings to add the remote HTTPS endpoint. [Devin Local's customization guide](https://docs.devin.ai/desktop/devin-local/customizations) links to its client-specific MCP setup. No marketplace approval or live client-specific test is represented by these manual instructions.
 
+### Cline CLI
+
+```sh
+cline mcp add roseram https://roseram.com/mcp --transport http --yes
+```
+
+[Cline's MCP documentation](https://docs.cline.bot/mcp/mcp-overview) explains remote setup. Installation of this exact public endpoint was verified in a clean Cline 3.0.77 CLI configuration; the isolated workspace was not trusted, so the client tool-list/agent execution check was not performed. Do not change your own workspace trust settings just for this connector.
+
 ### Cursor, Continue, Cline and other compatible MCP clients
 
 Add `https://roseram.com/mcp` using the client's remote HTTP MCP configuration. Use the client's secure credential inputs for a personal key; don't paste keys into shared configuration or version control.
