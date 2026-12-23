@@ -8,6 +8,35 @@ Roseram is an independent AI-powered coding workspace. Connect public Roseram in
 
 **Availability note (verified December 24, 2026):** the public information, search and training tools are available. The live product information tool currently reports that the developer API is disabled. Metered generation and direct model requests require the operator to enable the developer API as well as individual account eligibility. No paid endpoint has been live-tested in this check.
 
+## Repository-hosted plugin preview
+
+A configuration-only Roseram public connector plugin is available directly from the Roseram GitHub repository. It has no local executable, hooks or credentials. This is not an official public app-store approval.
+
+Claude Code:
+
+```sh
+claude plugin marketplace add roseramintelligence/roseramintelligence
+claude plugin install roseram-public@roseram-connectors
+claude mcp list
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add roseramintelligence/roseramintelligence
+codex plugin marketplace list
+```
+
+Then open the local marketplace in the supported Codex plugin installation interface and select Roseram Public. See the [plugin preview source](../plugins/roseram-public). The published GitHub marketplace was registered in clean temporary Claude Code and Codex environments. Claude Code installed the plugin and connected to the endpoint; one health check timed out fetching tools but a subsequent check connected. No model calls were made. Codex marketplace registration succeeded; live Codex plugin execution has not been verified.
+
+## One-click connection links
+
+- [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522roseram%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Froseram.com%252Fmcp%2522%257D) ([official configuration link format](https://code.visualstudio.com/api/extension-guides/ai/mcp)).
+- [Add to Cursor/Grok Build](https://cursor.com/install-mcp?name=roseram&config=eyJ1cmwiOiJodHRwczovL3Jvc2VyYW0uY29tL21jcCJ9) ([install-link documentation](https://docs.grok.com/build/agents-window/mcp/install-links)).
+- [Add to Kiro](https://kiro.dev/launch/mcp/add?name=Roseram&config=%7B%22url%22%3A%22https%3A%2F%2Froseram.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D).
+
+These links contain only the public server URL and its name, not credentials. The app must be installed and you must review the connection before accepting.
+
 ## Add the public MCP server
 
 Public tools do not require a key. A host supporting custom remote Streamable HTTP MCP servers can add the endpoint manually.
