@@ -1,0 +1,24 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "roseram-public",
+  "displayName": "Roseram Public Guide",
+  "version": "1.0.0",
+  "description": "Search Roseram public product information, documentation, plans and training.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "What is Roseram and where can I read its current pricing?",
+    "Find Roseram documentation for connecting MCP clients.",
+    "Find relevant Roseram training resources."
+  ],
+  "author": {
+    "name": "Roseram",
+    "url": "https://roseram.com"
+  },
+  "homepage": "https://roseram.com/docs/mcp",
+  "keywords": [
+    "roseram",
+    "documentation",
+    "training",
+    "coding"
+  ]
+}

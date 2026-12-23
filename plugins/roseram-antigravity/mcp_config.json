@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "roseram": {
+      "serverUrl": "https://roseram.com/mcp",
+      "enabledTools": [
+        "roseram_product_info",
+        "roseram_search",
+        "roseram_training"
+      ]
+    }
+  }
+}
